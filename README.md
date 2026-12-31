@@ -18,16 +18,19 @@ Clients (browsers, mobile apps, or short-lived services) are unreliable for outb
 3. **Immediate Acknowledgment (`202 Accepted`):** Instead of blocking while waiting for the target server to respond, Dispatch immediately returns `202 Accepted` with a `job_id`.
 4. **Background Delivery:** A bounded Go worker pool pulls due jobs from PostgreSQL, signs the payload with `HMAC-SHA256`, and sends an HTTP `POST` to the target URL.
 5. **Completion or Retry:**
-   - On `2xx` success, the job is marked `delivered`.
-   - On timeout or failure, Dispatch schedules an automatic retry using exponential backoff (e.g., `10s → 30s → 2m → 10m`) before eventually moving persistent failures to a dead-letter state.
+  - On `2xx` success, the job is marked `delivered`.
+  - On timeout or failure, Dispatch schedules an automatic retry using exponential backoff (e.g., `10s → 30s → 2m → 10m`) before eventually moving persistent failures to a dead-letter state.
 
 ## Tech Stack
 
 - **Language:** Go
-- **Database:** PostgreSQL
-- **Infrastructure:** Docker & Docker Compose
+- **Database:** PostgreSQL (planned)
+- **Infrastructure:** Docker & Docker Compose (planned)
 - **Testing & Benchmarking:** `curl`, `hey` (planned)
 
-## Status
+## Running Locally (Current Milestone)
 
-Currently building from first principles. See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the high-level component design.
+Requires Go 1.22+ (for method-based routing in `http.ServeMux`).
+
+```bash
+go run ./cmd/server
